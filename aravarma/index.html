@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aravarma class · Welcome Unit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Comfortaa:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        body {
+            background-color: #ffccd8;
+            background-image: radial-gradient(#ffebf0 20%, transparent 20%),
+                radial-gradient(#ffebf0 20%, transparent 20%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            font-family: 'Fredoka', sans-serif;
+            color: #2d2d2d;
+        }
+        h1, h2, h3, .titulo-especial {
+            font-family: 'Comfortaa', cursive;
+            color: #d01b5a;
+        }
+        .card-bubble {
+            background-color: #ffffff;
+            border: 5px solid #d01b5a;
+            box-shadow: 0 10px 0 #9f103b;
+            border-radius: 28px;
+            padding: 24px;
+            transition: transform 0.2s ease;
+        }
+        .card-bubble:hover { transform: translateY(-2px); }
+        .btn-bubble-pink {
+            background-color: #ff6293;
+            border: 4px solid #d01b5a;
+            box-shadow: 0 6px 0 #9f103b;
+            border-radius: 9999px;
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 1.5px 1.5px 0 #9f103b;
+            padding: 10px 24px;
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.1s ease;
+        }
+        .btn-bubble-white {
+            background-color: #ffffff;
+            border: 4px solid #d01b5a;
+            box-shadow: 0 6px 0 #9f103b;
+            border-radius: 9999px;
+            color: #d01b5a;
+            font-weight: 700;
+            padding: 10px 24px;
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.1s ease;
+        }
+        .btn-bubble-white:active, .btn-bubble-pink:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #9f103b;
+        }
+        .btn-rodar {
+            display: inline-block;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-rodar:hover { transform: rotate(360deg); }
+        .anim-ascender {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+        }
+        .anim-ascender:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 14px 0 #9f103b;
+        }
+        @keyframes secuenciaBrillo {
+            0%, 100% { background-color: #ffffff; transform: scale(1); border-color: #d01b5a; }
+            50% { background-color: #fff0f3; transform: scale(1.03); border-color: #ff6293; }
+        }
+        .anim-secuencia-1 { animation: secuenciaBrillo 3.5s infinite 0s; }
+        .anim-secuencia-2 { animation: secuenciaBrillo 3.5s infinite 0.8s; }
+        .anim-secuencia-3 { animation: secuenciaBrillo 3.5s infinite 1.6s; }
+        .anim-secuencia-4 { animation: secuenciaBrillo 3.5s infinite 2.4s; }
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            z-index: 999;
+            animation: blowup 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+        @keyframes blowup {
+            0% { transform: translate(0, 0) scale(1.2); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+        .sub-titulo-1 {
+            font-size: 2.25rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #d01b5a, #ff6293);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-bottom: 6px double #ff6293;
+            padding-bottom: 0.25rem;
+            display: inline-block;
+        }
+        .sub-titulo-2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #d01b5a;
+            background: #fff0f3;
+            padding: 0.3rem 1.5rem;
+            border-radius: 9999px;
+            border: 4px solid #d01b5a;
+            display: inline-block;
+            box-shadow: 0 4px 0 #9f103b;
+        }
+        .bg-soft-pink { background-color: #ffeef2; }
+
+        /* Flip cards */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 200px;
+        }
+        .flip-card-greeting {
+            height: auto;
+            min-height: 420px;
+        }
+        .flip-card-greeting {
+            height: 420px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 5px solid #d01b5a;
+            box-shadow: 0 10px 0 #9f103b;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: #ffeef2;
+        }
+
+        /* Toy Grid - BOTONES REDONDOS NO ALARGADOS */
+        .toy-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .toy-grid button {
+            background: #ffffff;
+            border: 4px solid #d01b5a;
+            box-shadow: 0 6px 0 #9f103b;
+            border-radius: 50%;
+            color: #d01b5a;
+            font-weight: 700;
+            padding: 0;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            text-transform: uppercase;
+            font-family: 'Fredoka', sans-serif;
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+        }
+        .toy-grid button:hover {
+            transform: scale(1.05);
+            background: #ffeef2;
+        }
+        .toy-grid button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #9f103b;
+        }
+
+        /* Mode selector */
+        .mode-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .mode-selector button {
+            background: #ffffff;
+            border: 3px solid #d01b5a;
+            border-radius: 9999px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #d01b5a;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #9f103b;
+            transition: 0.1s;
+            font-family: 'Fredoka', sans-serif;
+        }
+        .mode-selector button:hover { background: #ffeef2; }
+        .mode-selector button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #9f103b;
+        }
+        .mode-selector button.active {
+            background: #ff6293;
+            color: white;
+            border-color: #d01b5a;
+            box-shadow: 0 4px 0 #9f103b;
+        }
+
+        /* Animación aparecer */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-appear {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        .fade-appear:nth-child(1) { animation-delay: 0.1s; }
+        .fade-appear:nth-child(2) { animation-delay: 0.2s; }
+        .fade-appear:nth-child(3) { animation-delay: 0.3s; }
+        .fade-appear:nth-child(4) { animation-delay: 0.4s; }
+        .fade-appear:nth-child(5) { animation-delay: 0.5s; }
+        .fade-appear:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Reloj analógico */
+        .clock {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid #d01b5a;
+            position: relative;
+            margin: 8px auto;
+            box-shadow: 0 4px 0 #9f103b;
+            flex-shrink: 0;
+        }
+        .clock .hour, .clock .minute {
+            position: absolute;
+            background: #d01b5a;
+            border-radius: 4px;
+            transform-origin: bottom center;
+            bottom: 50%;
+            left: 50%;
+        }
+        .clock .hour { width: 4px; height: 20px; margin-left: -2px; }
+        .clock .minute { width: 3px; height: 28px; margin-left: -1.5px; }
+        .clock .center-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #d01b5a;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Reloj digital */
+        .digital-clock {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #d01b5a;
+            background: white;
+            border: 3px solid #d01b5a;
+            border-radius: 12px;
+            padding: 4px 12px;
+            display: inline-block;
+            margin-top: 8px;
+            box-shadow: 0 3px 0 #9f103b;
+        }
+
+        /* Diálogos numerados */
+        .dialog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .dialog-item {
+            background: #fff0f3;
+            border: 4px solid #d01b5a;
+            border-radius: 20px;
+            padding: 16px 20px;
+            box-shadow: 0 6px 0 #9f103b;
+        }
+        .dialog-item .dialog-number {
+            display: inline-block;
+            background: #ff6293;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 900;
+            margin-right: 10px;
+            box-shadow: 0 2px 0 #9f103b;
+            font-size: 0.9rem;
+        }
+        .dialog-item p {
+            margin: 4px 0;
+            font-weight: 600;
+            color: #2d2d2d;
+        }
+        .dialog-item .speaker-a { color: #d01b5a; font-weight: 700; }
+        .dialog-item .speaker-b { color: #ff6293; font-weight: 700; }
+
+        /* Label imágenes */
+        .img-label-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #ffeef2;
+            padding: 12px;
+            border-radius: 20px;
+            border: 3px solid #d01b5a;
+        }
+        .img-label-item img {
+            max-height: 100px;
+            object-fit: contain;
+            border-radius: 12px;
+            width: 100%;
+        }
+        .img-label-item input {
+            margin-top: 8px;
+            border: 2px solid #d01b5a;
+            border-radius: 30px;
+            padding: 4px 12px;
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            width: 100%;
+        }
+
+        /* MATCH CON LÍNEAS */
+        .match-line-container {
+            position: relative;
+            display: flex;
+            gap: 60px;
+            justify-content: space-between;
+            min-height: 320px;
+            padding: 10px;
+        }
+        .match-line-container svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .match-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 5;
+        }
+        .match-node {
+            background: white;
+            border: 4px solid #d01b5a;
+            border-radius: 20px;
+            padding: 12px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #9f103b;
+            transition: all 0.2s;
+            text-align: center;
+            position: relative;
+            font-size: 0.95rem;
+        }
+        .match-node:hover { background: #ffeef2; }
+        .match-node.selected {
+            background: #ff6293;
+            color: white;
+            border-color: #d01b5a;
+        }
+        .match-node.correct {
+            background: #28a745;
+            color: white;
+            border-color: #1e7e34;
+            box-shadow: 0 6px 0 #155724;
+        }
+        .match-node.wrong {
+            background: #dc3545;
+            color: white;
+            border-color: #bd2130;
+            box-shadow: 0 6px 0 #721c24;
+        }
+        .match-node.disabled {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        svg line.match-line {
+            stroke: #d01b5a;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-dasharray: 8 4;
+            animation: dashDraw 0.5s ease forwards;
+        }
+        svg line.match-line.correct-line {
+            stroke: #28a745;
+            stroke-dasharray: none;
+        }
+        svg line.match-line.wrong-line {
+            stroke: #dc3545;
+            stroke-dasharray: none;
+        }
+        @keyframes dashDraw {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .btn-normal {
+            padding: 10px 20px;
+            border-radius: 9999px;
+        }
+
+        /* Spell mode toggle */
+        .spell-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .spell-toggle button {
+            background: white;
+            border: 3px solid #d01b5a;
+            border-radius: 9999px;
+            padding: 6px 16px;
+            font-weight: 700;
+            color: #d01b5a;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #9f103b;
+            font-family: 'Fredoka', sans-serif;
+            transition: 0.1s;
+            font-size: 0.9rem;
+        }
+        .spell-toggle button.active {
+            background: #ff6293;
+            color: white;
+        }
+        .spell-toggle button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #9f103b;
+        }
+
+        /* Formal greeting cards */
+        .greeting-card-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 4px;
+        }
+        .greeting-card-content img {
+            width: 100%;
+            height: 110px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 3px solid #d01b5a;
+            background: #fff0f3;
+        }
+        .clock-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+    </style>
+<base target="_blank">
+</head>
+
+<body class="py-8 px-4 md:px-8">
+
+    <div class="max-w-6xl mx-auto space-y-10">
+
+        <!-- HEADER -->
+        <header class="text-center">
+            <h1 class="text-6xl md:text-8xl font-black tracking-wide text-[#d01b5a]">Aravarma class</h1>
+            <button onclick="toggleWelcome()" class="btn-bubble-pink text-2xl mt-4 btn-rodar">
+                <i class="fas fa-chevron-down"></i> Welcome Unit
+            </button>
+            <div id="welcomeContent" class="mt-6 hidden">
+                <div class="card-bubble bg-soft-pink">
+                    <p class="text-3xl md:text-4xl font-bold text-[#ff4b82]">Welcome Unit</p>
+                    <p class="text-xl md:text-2xl font-bold text-[#d01b5a]">Unit 1 &middot; GREETING AND INTROS</p>
+                    <p class="text-lg font-medium">Basic introductions &middot; What is your name? My name is .........</p>
+                    <p class="text-md font-medium text-[#9f103b]">Listening for specific information: names &middot; Speaking and pronunciation</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- OBJETIVOS -->
+        <div class="text-center">
+            <button onclick="toggleObjetivo()" class="btn-bubble-pink text-xl btn-rodar"><i class="fas fa-bullseye"></i> Objetivo General</button>
+            <div id="objetivoContent" class="mt-4 hidden">
+                <div class="card-bubble bg-soft-pink">
+                    <p class="font-medium text-lg">Desarrollar la capacidad comunicativa b&aacute;sica del estudiante para comprender y utilizar el lenguaje cotidiano del aula de clases (English in the classroom), dominar el deletreo de nombres y palabras clave con precisi&oacute;n (Spelling and vocabulary), e interactuar eficientemente en situaciones iniciales de contacto social (Meeting people).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button onclick="toggleEspecificos()" class="btn-bubble-pink text-xl btn-rodar"><i class="fas fa-list-ul"></i> Objetivos Espec&iacute;ficos</button>
+            <div id="especificosContent" class="mt-4 hidden">
+                <div class="card-bubble bg-soft-pink">
+                    <ul class="list-disc list-inside font-medium space-y-2 text-left">
+                        <li><strong>1. English in the Classroom:</strong> Comprender instrucciones directas del docente, solicitar aclaraciones e interactuar de forma fluida usando expresiones t&iacute;picas del contexto escolar/acad&eacute;mico.</li>
+                        <li><strong>2. Spelling and Vocabulary:</strong> Dominar la pronunciaci&oacute;n de las letras del alfabeto, deletrear nombres personales, datos de contacto y asimilar un l&eacute;xico b&aacute;sico fundamental para el nivel A1.</li>
+                        <li><strong>3. Meeting People:</strong> Saludar, despedirse, presentarse a s&iacute; mismo y a terceros, e intercambiar datos personales (origen, edad, profesi&oacute;n) en conversaciones iniciales sencillas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button onclick="toggleRuta()" class="btn-bubble-pink text-xl btn-rodar"><i class="fas fa-route"></i> Ruta de Aprendizaje</button>
+            <div id="rutaContent" class="mt-4 hidden">
+                <div class="card-bubble bg-soft-pink">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 rounded-xl border-2 border-[#d01b5a]"><strong>Fase 1: Classroom</strong> &ndash; Comandos b&aacute;sicos de clase y vocabulario de aula.</div>
+                        <div class="bg-white p-3 rounded-xl border-2 border-[#d01b5a]"><strong>Fase 2: Spelling</strong> &ndash; Dominio del alfabeto, n&uacute;meros y deletreo fluido.</div>
+                        <div class="bg-white p-3 rounded-xl border-2 border-[#d01b5a]"><strong>Fase 3: Meeting</strong> &ndash; Presentaciones personales y di&aacute;logos iniciales.</div>
+                        <div class="bg-white p-3 rounded-xl border-2 border-[#d01b5a]"><strong>Fase 4: Integraci&oacute;n</strong> &ndash; Roleplay combinando las 3 competencias trabajadas.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- A. ENGLISH IN THE CLASSROOM -->
+        <div class="text-center">
+            <span class="sub-titulo-1">A. English in the Classroom</span>
+        </div>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-book-open text-5xl text-[#d01b5a]"></i>
+                    </div>
+                    <div class="flip-card-back">
+                        <i class="fas fa-book-open text-4xl text-[#d01b5a] mb-2"></i>
+                        <p class="text-center font-bold text-lg">Look at unit 1, page 10</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-headphones text-5xl text-[#d01b5a]"></i>
+                    </div>
+                    <div class="flip-card-back">
+                        <i class="fas fa-headphones text-4xl text-[#d01b5a] mb-2"></i>
+                        <p class="text-center font-bold text-lg">Listen to the conversation</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-user text-5xl text-[#d01b5a]"></i>
+                    </div>
+                    <div class="flip-card-back">
+                        <i class="fas fa-user text-4xl text-[#d01b5a] mb-2"></i>
+                        <p class="text-center font-bold text-lg">Work by yourself</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-user-friends text-5xl text-[#d01b5a]"></i>
+                    </div>
+                    <div class="flip-card-back">
+                        <i class="fas fa-user-friends text-4xl text-[#d01b5a] mb-2"></i>
+                        <p class="text-center font-bold text-lg">Work in pairs</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-users text-5xl text-[#d01b5a]"></i>
+                    </div>
+                    <div class="flip-card-back">
+                        <i class="fas fa-users text-4xl text-[#d01b5a] mb-2"></i>
+                        <p class="text-center font-bold text-lg">Work in groups</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-check-double text-5xl text-[#d01b5a]"></i>
+                    </div>
+                    <div class="flip-card-back">
+                        <i class="fas fa-check-double text-4xl text-[#d01b5a] mb-2"></i>
+                        <p class="text-center font-bold text-lg">Check your answer with a partner</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- B. LOOK AT PICTURES -->
+        <div class="text-center">
+            <span class="sub-titulo-2">B. Look at the pictures. Listen to the instructions. Then listen again and repeat.</span>
+        </div>
+
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-comments text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Practice</p>
+            </div>
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-th-list text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Number</p>
+                <div class="text-xs flex justify-center gap-1 mt-1">
+                    <span>1. apple</span><span>2. desk</span><span>3. book</span>
+                </div>
+            </div>
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-user-graduate text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Read</p>
+            </div>
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-pen text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Write</p>
+            </div>
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-arrow-right text-4xl text-[#d01b5a]"></i>
+                <i class="fas fa-hand-pointer text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Match</p>
+            </div>
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-check-circle text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Check</p>
+            </div>
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-circle text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Circle</p>
+                <div class="text-xs border-2 border-dashed border-[#d01b5a] rounded-full px-2 inline-block">correct</div>
+            </div>
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-underline text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Underline</p>
+            </div>
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-edit text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Complete</p>
+            </div>
+            <div class="card-bubble text-center p-4 anim-ascender">
+                <i class="fas fa-sync-alt text-4xl text-[#d01b5a]"></i>
+                <p class="font-bold mt-1">Unscramble</p>
+            </div>
+        </section>
+
+        <!-- C. READ THE EXPRESSIONS (BOTONES) -->
+        <div class="text-center">
+            <span class="sub-titulo-2">C. Read the expressions</span>
+        </div>
+
+        <section class="card-bubble bg-soft-pink grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+            <button class="btn-bubble-white anim-ascender fade-appear text-lg w-full" onclick="triggerExplosion(event, this)">
+                What does welcome mean?
+            </button>
+            <button class="btn-bubble-white anim-ascender fade-appear text-lg w-full" onclick="triggerExplosion(event, this)">
+                How do you spell that?
+            </button>
+            <button class="btn-bubble-white anim-ascender fade-appear text-lg w-full" onclick="triggerExplosion(event, this)">
+                Please speak slowly.
+            </button>
+            <button class="btn-bubble-white anim-ascender fade-appear text-lg w-full" onclick="triggerExplosion(event, this)">
+                Can you repeat that?
+            </button>
+            <button class="btn-bubble-white anim-ascender fade-appear text-lg w-full" onclick="triggerExplosion(event, this)">
+                I don&apos;t know.
+            </button>
+            <button class="btn-bubble-white anim-ascender fade-appear text-lg w-full" onclick="triggerExplosion(event, this)">
+                Sorry, I don&apos;t understand.
+            </button>
+        </section>
+
+        <!-- D. LOOK AT THE PICTURE (DIÁLOGOS ENUMERADOS) -->
+        <div class="text-center">
+            <span class="sub-titulo-2">D. Look at the picture. Listen to the conversation.</span>
+        </div>
+
+        <section class="card-bubble bg-white">
+            <div class="flex flex-col md:flex-row gap-6 items-start">
+                <div class="w-full md:w-2/5">
+                    <img src="https://i.pinimg.com/736x/60/13/36/601336ff40ab4b5018b4ac39b4c87808.jpg" alt="Conversation" class="w-full rounded-2xl border-4 border-[#d01b5a]" />
+                </div>
+                <div class="w-full md:w-3/5 dialog-list">
+                    <div class="dialog-item">
+                        <span class="dialog-number">1</span>
+                        <p><span class="speaker-a">What does welcome mean?</span></p>
+                        <p><span class="speaker-b">I don&apos;t know. Let&apos;s ask.</span></p>
+                    </div>
+                    <div class="dialog-item">
+                        <span class="dialog-number">2</span>
+                        <p><span class="speaker-a">Can you tell me your name please, please?</span></p>
+                        <p><span class="speaker-b">Sorry, I don&apos;t understand.</span></p>
+                        <p><span class="speaker-a">What&apos;s your name?</span></p>
+                        <p><span class="speaker-b">Oh. My name is Isabel.</span></p>
+                    </div>
+                    <div class="dialog-item">
+                        <span class="dialog-number">3</span>
+                        <p><span class="speaker-a">I&apos;m Giovanni.</span></p>
+                        <p><span class="speaker-b">How do you spell that?</span></p>
+                        <p><span class="speaker-a">G-I-O-V-A-N-N-I.</span></p>
+                    </div>
+                    <div class="dialog-item">
+                        <span class="dialog-number">4</span>
+                        <p><span class="speaker-a">My name&apos;s Eduard.</span></p>
+                        <p><span class="speaker-b">Please speak slowly.</span></p>
+                        <p><span class="speaker-a">My name&apos;s Eduardo.</span></p>
+                        <p><span class="speaker-b">I&apos;m from Korea.</span></p>
+                        <p><span class="speaker-a">Can you repeat that?</span></p>
+                        <p><span class="speaker-b">I&apos;m from Korea.</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SPELLING AND VOCABULARY -->
+        <div class="text-center">
+            <span class="sub-titulo-1">2. Spelling and Vocabulary</span>
+        </div>
+
+        <!-- A. The alphabet -->
+        <div class="text-center">
+            <span class="sub-titulo-2">A. The alphabet</span>
+        </div>
+
+        <section class="card-bubble bg-soft-pink">
+            <div class="mode-selector" id="modeSelectorA">
+                <button class="active" data-mode="uppercase">Alphabet Uppercase</button>
+                <button data-mode="lowercase">Alphabet Lowercase</button>
+                <button data-mode="number">Number</button>
+                <button data-mode="diacritic-upper">Diacritics Uppercase</button>
+                <button data-mode="diacritic-lower">Diacritics Lowercase</button>
+            </div>
+
+            <div class="spell-toggle">
+                <button class="active" id="modeSpellA" onclick="setSpellModeA('spell')">Modo Deletreo (con guiones)</button>
+                <button id="modeWordA" onclick="setSpellModeA('word')">Modo Palabra (sin espacios)</button>
+            </div>
+
+            <div class="toy-grid" id="alphabetGrid"></div>
+
+            <div class="mt-6 flex flex-col items-center">
+                <p class="font-bold text-lg">Haz clic en una letra para a&ntilde;adirla</p>
+                <div class="spell-word-area" id="spellDisplay" style="background:white; border:4px solid #d01b5a; border-radius:20px; padding:12px; min-height:60px; font-size:2rem; text-align:center; letter-spacing:4px; font-weight:bold; color:#d01b5a; width:100%; max-width:600px; word-break:break-all;">_ _ _ _ _ _</div>
+                <div class="flex flex-wrap justify-center gap-3 mt-4">
+                    <button class="btn-bubble-pink btn-rodar" onclick="clearSpell()">Borrar</button>
+                    <button class="btn-bubble-white anim-ascender" onclick="resetSpell()">Rehacer</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- B. Label the pictures -->
+        <div class="text-center">
+            <span class="sub-titulo-2">B. Label the pictures. Use words from the box. Listen and check your answer.</span>
+        </div>
+
+        <section class="card-bubble">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4" id="labelGrid"></div>
+            <div class="flex justify-center gap-4 mt-6">
+                <button class="btn-bubble-pink btn-rodar" onclick="checkLabels()">Check answers</button>
+                <button class="btn-bubble-white anim-ascender" onclick="resetLabels()">Rehacer</button>
+            </div>
+            <div id="labelFeedback" class="text-center font-bold mt-4 text-[#d01b5a]"></div>
+        </section>
+
+        <!-- Practice spelling -->
+        <div class="text-center">
+            <span class="sub-titulo-2">Practice spelling the classroom words</span>
+        </div>
+
+        <section class="card-bubble text-center">
+            <p class="text-xl font-bold" id="spellQuestion">How do you spell <span id="currentWord">dictionary</span>?</p>
+            <div class="mode-selector" id="modeSelectorB">
+                <button class="active" data-mode="uppercase">Alphabet Uppercase</button>
+                <button data-mode="lowercase">Alphabet Lowercase</button>
+                <button data-mode="number">Number</button>
+                <button data-mode="diacritic-upper">Diacritics Uppercase</button>
+                <button data-mode="diacritic-lower">Diacritics Lowercase</button>
+            </div>
+
+            <div class="spell-toggle">
+                <button class="active" id="modeSpellB" onclick="setSpellModeB('spell')">Modo Deletreo (con guiones)</button>
+                <button id="modeWordB" onclick="setSpellModeB('word')">Modo Palabra (sin espacios)</button>
+            </div>
+
+            <div class="toy-grid max-w-xs mx-auto mt-4" id="spellToyGrid"></div>
+            <div class="spell-word-area mt-4" id="spellWordDisplay" style="background:white; border:4px solid #d01b5a; border-radius:20px; padding:12px; min-height:60px; font-size:2rem; text-align:center; letter-spacing:4px; font-weight:bold; color:#d01b5a; width:100%; max-width:600px; word-break:break-all;">_ _ _ _ _ _ _ _ _</div>
+            <div class="flex flex-wrap justify-center gap-3 mt-4">
+                <button class="btn-bubble-pink btn-rodar btn-normal" onclick="clearSpellWord()">Borrar</button>
+                <button class="btn-bubble-white anim-ascender btn-normal" onclick="resetSpellWord()">Rehacer</button>
+                <button class="btn-bubble-pink btn-normal" onclick="nextSpellWord()">Siguiente</button>
+                <button class="btn-bubble-white btn-normal" onclick="checkSpellWord()">Verificar</button>
+            </div>
+            <div id="spellFeedback" class="font-bold mt-3 text-[#d01b5a]"></div>
+        </section>
+
+        <!-- MEETING PEOPLE -->
+        <div class="text-center">
+            <span class="sub-titulo-1">Meeting People</span>
+        </div>
+
+        <section class="card-bubble bg-soft-pink">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-4 rounded-3xl border-4 border-[#d01b5a]">
+                    <p class="font-bold">1. Good bye. See you next time. Okay. Bye.</p>
+                </div>
+                <div class="bg-white p-4 rounded-3xl border-4 border-[#d01b5a]">
+                    <p class="font-bold">2. Are you student? &ndash; Yes. I am. / No. I&apos;M NOT. I&apos;m a teacher.</p>
+                </div>
+                <div class="bg-white p-4 rounded-3xl border-4 border-[#d01b5a]">
+                    <p class="font-bold">3. Where are you from? &ndash; I&apos;m from the United States.</p>
+                </div>
+                <div class="bg-white p-4 rounded-3xl border-4 border-[#d01b5a]">
+                    <p class="font-bold">4. Hi. I&apos;m Alex. &ndash; Hello. I&apos;m Rita.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- B. Match con LÍNEAS -->
+        <div class="text-center">
+            <span class="sub-titulo-2">B. Match the question with the answers.</span>
+        </div>
+
+        <section class="card-bubble" id="matchSection">
+            <div class="match-line-container" id="matchLineContainer">
+                <svg id="matchSvg"></svg>
+                <div class="match-col" id="matchLeft"></div>
+                <div class="match-col" id="matchRight"></div>
+            </div>
+            <div class="flex justify-center gap-4 mt-6">
+                <button class="btn-bubble-pink btn-rodar" onclick="checkMatchLines()">Check</button>
+                <button class="btn-bubble-white anim-ascender" onclick="resetMatchLines()">Rehacer</button>
+            </div>
+            <div id="matchFeedback" class="text-center font-bold mt-4 text-[#d01b5a]"></div>
+        </section>
+
+        <!-- C. Formal greetings -->
+        <div class="text-center">
+            <span class="sub-titulo-2">C. Look at the pictures. Listen and repeat the formal greetings and farewells.</span>
+        </div>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Mañana -->
+            <div class="flip-card flip-card-greeting" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="greeting-card-content">
+                            <img src="https://i.pinimg.com/1200x/f5/ae/c5/f5aec58e7609ecdff848d33e1a9d215d.jpg" alt="Morning" />
+                            <div class="clock-row">
+                                <div class="clock">
+                                    <div class="hour" style="transform: rotate(30deg);"></div>
+                                    <div class="minute" style="transform: rotate(120deg);"></div>
+                                    <div class="center-dot"></div>
+                                </div>
+                                <div class="digital-clock">04:00 &ndash; 12:00</div>
+                            </div>
+                            <p class="font-bold text-lg mt-1">4:00 a.m &ndash; 12:00 noon</p>
+                            <p class="text-sm text-center">Good morning, Mrs. Pine.<br />Good bye.</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="font-bold text-lg text-center">Good morning, Mrs. Pine.<br />Good bye.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarde -->
+            <div class="flip-card flip-card-greeting" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="greeting-card-content">
+                            <img src="https://i.pinimg.com/1200x/20/be/c9/20bec921b178c2abd5f1f1dbb83db94b.jpg" alt="Afternoon" />
+                            <div class="clock-row">
+                                <div class="clock">
+                                    <div class="hour" style="transform: rotate(60deg);"></div>
+                                    <div class="minute" style="transform: rotate(240deg);"></div>
+                                    <div class="center-dot"></div>
+                                </div>
+                                <div class="digital-clock">12:01 &ndash; 18:00</div>
+                            </div>
+                            <p class="font-bold text-lg mt-1">12:01 p.m &ndash; 6:00 p.m.</p>
+                            <p class="text-sm text-center">Good afternoon, Ms Baker.<br />Good bye.<br />See you this evening.<br />See you tonight.</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="font-bold text-lg text-center">Good afternoon, Ms Baker.<br />Good bye.<br />See you this evening.<br />See you tonight.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Noche -->
+            <div class="flip-card flip-card-greeting" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="greeting-card-content">
+                            <img src="https://i.pinimg.com/736x/04/6a/1b/046a1b5c9b799344237c79121c0d1eff.jpg" alt="Evening" />
+                            <div class="clock-row">
+                                <div class="clock">
+                                    <div class="hour" style="transform: rotate(90deg);"></div>
+                                    <div class="minute" style="transform: rotate(300deg);"></div>
+                                    <div class="center-dot"></div>
+                                </div>
+                                <div class="digital-clock">18:01 &ndash; 23:00</div>
+                            </div>
+                            <p class="font-bold text-lg mt-1">6:01 p.m &ndash; 11:00 p.m.</p>
+                            <p class="text-sm text-center">Good evening, Mr. Jones.<br />Good night.<br />See you tomorrow.</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="font-bold text-lg text-center">Good evening, Mr. Jones.<br />Good night.<br />See you tomorrow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center text-sm font-medium text-[#9f103b] opacity-70">
+            &copy; Aravarma class &middot; Welcome Unit &middot; Interactive English
+        </footer>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Toggle functions
+        function toggleWelcome() {
+            document.getElementById('welcomeContent').classList.toggle('hidden');
+        }
+        function toggleObjetivo() {
+            document.getElementById('objetivoContent').classList.toggle('hidden');
+        }
+        function toggleEspecificos() {
+            document.getElementById('especificosContent').classList.toggle('hidden');
+        }
+        function toggleRuta() {
+            document.getElementById('rutaContent').classList.toggle('hidden');
+        }
+
+        // ==========================================================
+        //  ALPHABET GRID
+        // ==========================================================
+        const letterSets = {
+            uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
+            lowercase: 'abcdefghijklmnopqrstuvwxyz'.split(''),
+            number: '0123456789'.split(''),
+            'diacritic-upper': 'ÁÉÍÓÚÑÜ'.split(''),
+            'diacritic-lower': 'áéíóúñü'.split('')
+        };
+
+        let currentModeA = 'uppercase';
+        let currentModeB = 'uppercase';
+        let spellModeA = 'spell'; // 'spell' = con guiones, 'word' = sin espacios
+        let spellModeB = 'spell';
+
+        function renderLetters(gridId, mode) {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
+            grid.innerHTML = '';
+            const letters = letterSets[mode] || letterSets.uppercase;
+            letters.forEach(letter => {
+                const btn = document.createElement('button');
+                btn.textContent = letter;
+                const isGridA = gridId === 'alphabetGrid';
+                const displayId = isGridA ? 'spellDisplay' : 'spellWordDisplay';
+                const mode = isGridA ? spellModeA : spellModeB;
+                btn.addEventListener('click', () => {
+                    const display = document.getElementById(displayId);
+                    const placeholder = displayId === 'spellDisplay' ? '_ _ _ _ _ _' : '_ _ _ _ _ _ _ _ _';
+                    if (display.textContent === placeholder) {
+                        display.textContent = letter;
+                    } else {
+                        if (mode === 'spell') {
+                            display.textContent += ' - ' + letter;
+                        } else {
+                            display.textContent += letter;
+                        }
+                    }
+                });
+                grid.appendChild(btn);
+            });
+        }
+
+        renderLetters('alphabetGrid', 'uppercase');
+        renderLetters('spellToyGrid', 'uppercase');
+
+        // Mode selectors
+        document.querySelectorAll('.mode-selector').forEach(selector => {
+            selector.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const parent = this.closest('.mode-selector');
+                    parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const mode = this.dataset.mode;
+                    const board = this.closest('.card-bubble');
+                    const grid = board ? board.querySelector('.toy-grid') : null;
+                    if (grid) {
+                        const gridId = grid.id;
+                        if (gridId === 'alphabetGrid') {
+                            currentModeA = mode;
+                            renderLetters('alphabetGrid', mode);
+                        } else if (gridId === 'spellToyGrid') {
+                            currentModeB = mode;
+                            renderLetters('spellToyGrid', mode);
+                        }
+                    }
+                });
+            });
+        });
+
+        // Spell mode toggles
+        function setSpellModeA(mode) {
+            spellModeA = mode;
+            document.getElementById('modeSpellA').classList.toggle('active', mode === 'spell');
+            document.getElementById('modeWordA').classList.toggle('active', mode === 'word');
+        }
+        function setSpellModeB(mode) {
+            spellModeB = mode;
+            document.getElementById('modeSpellB').classList.toggle('active', mode === 'spell');
+            document.getElementById('modeWordB').classList.toggle('active', mode === 'word');
+        }
+
+        function clearSpell() {
+            document.getElementById('spellDisplay').textContent = '_ _ _ _ _ _';
+        }
+        function resetSpell() {
+            document.getElementById('spellDisplay').textContent = '_ _ _ _ _ _';
+        }
+
+        // ==========================================================
+        //  LABEL THE PICTURES
+        // ==========================================================
+        const labelData = [
+            { word: 'door', img: 'https://i.pinimg.com/1200x/3e/63/70/3e6370d3f34c4d34bfc5ce9ad75ead30.jpg' },
+            { word: 'window', img: 'https://i.pinimg.com/1200x/cb/9c/87/cb9c87562a821e795745d723bba51316.jpg' },
+            { word: 'board', img: 'https://i.pinimg.com/736x/d8/5c/50/d85c506f7f75fabda60b647c3f0b26af.jpg' },
+            { word: 'eraser', img: 'https://i.pinimg.com/736x/31/40/93/3140933c8c64b2094e8490d7f7c91d90.jpg' },
+            { word: 'texbook', img: 'https://i.pinimg.com/1200x/52/a3/81/52a3814f38837401670a23c9f9168804.jpg' },
+            { word: 'dictionary', img: 'https://img.icons8.com/color/96/000000/dictionary.png' },
+            { word: 'pen', img: 'https://i.pinimg.com/736x/c0/2e/26/c02e266769409d319f6567216b485be7.jpg' },
+            { word: 'desk', img: 'https://i.pinimg.com/1200x/63/10/3a/63103a9353ce33805a84ff399a85ffe1.jpg' },
+            { word: 'chart', img: 'https://img.magnific.com/vector-gratis/garabatos-dibujados-mano-pizarra_1308-87383.jpg?semt=ais_hybrid&w=740&q=80' },
+            { word: 'pencil', img: 'https://i.pinimg.com/736x/23/fa/fc/23fafc5e326c4b691c0385c4b50250ef.jpg' }
+        ];
+
+        const labelGrid = document.getElementById('labelGrid');
+        labelData.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'img-label-item';
+            div.innerHTML = '<img src="' + item.img + '" alt="' + item.word + '" /><input type="text" id="labelInput' + index + '" placeholder="Type word" />';
+            labelGrid.appendChild(div);
+        });
+
+        function checkLabels() {
+            let correct = 0;
+            labelData.forEach((item, index) => {
+                const input = document.getElementById('labelInput' + index);
+                if (input.value.trim().toLowerCase() === item.word) {
+                    input.style.borderColor = 'green';
+                    input.style.backgroundColor = '#d4edda';
+                    correct++;
+                } else {
+                    input.style.borderColor = 'red';
+                    input.style.backgroundColor = '#f8d7da';
+                }
+            });
+            document.getElementById('labelFeedback').textContent = 'Correctas: ' + correct + ' de ' + labelData.length;
+        }
+
+        function resetLabels() {
+            labelData.forEach((_, index) => {
+                const input = document.getElementById('labelInput' + index);
+                input.value = '';
+                input.style.borderColor = '#d01b5a';
+                input.style.backgroundColor = 'white';
+            });
+            document.getElementById('labelFeedback').textContent = '';
+        }
+
+        // ==========================================================
+        //  PRACTICE SPELLING
+        // ==========================================================
+        const spellWords = ['dictionary', 'door', 'window', 'board', 'eraser', 'texbook', 'pen', 'desk', 'chart', 'pencil'];
+        let currentSpellIndex = 0;
+        let currentSpellWord = spellWords[0];
+        document.getElementById('currentWord').textContent = currentSpellWord;
+
+        function clearSpellWord() {
+            document.getElementById('spellWordDisplay').textContent = '_ _ _ _ _ _ _ _ _';
+            document.getElementById('spellFeedback').textContent = '';
+        }
+        function resetSpellWord() {
+            document.getElementById('spellWordDisplay').textContent = '_ _ _ _ _ _ _ _ _';
+            document.getElementById('spellFeedback').textContent = '';
+        }
+        function nextSpellWord() {
+            currentSpellIndex = (currentSpellIndex + 1) % spellWords.length;
+            currentSpellWord = spellWords[currentSpellIndex];
+            document.getElementById('currentWord').textContent = currentSpellWord;
+            document.getElementById('spellWordDisplay').textContent = '_ _ _ _ _ _ _ _ _';
+            document.getElementById('spellFeedback').textContent = '';
+        }
+        function checkSpellWord() {
+            const display = document.getElementById('spellWordDisplay');
+            const userSpell = display.textContent.replace(/[\s\-]/g, '');
+            if (userSpell.toLowerCase() === currentSpellWord) {
+                document.getElementById('spellFeedback').textContent = '¡Correcto! 🎉';
+                document.getElementById('spellFeedback').style.color = 'green';
+            } else {
+                document.getElementById('spellFeedback').textContent = 'Intenta de nuevo.';
+                document.getElementById('spellFeedback').style.color = 'red';
+            }
+        }
+
+        // ==========================================================
+        //  MATCH CON LÍNEAS
+        // ==========================================================
+        const matchData = [
+            { question: "What's your name?", correct: "I'm Pedro." },
+            { question: "Where are you from?", correct: "I'm from Sao Paulo, Brazil." },
+            { question: "Are you a student?", correct: "Yes, I'm a student." },
+            { question: "See you next time", correct: "Ok. bye" }
+        ];
+
+        const allAnswers = [
+            "I'm Pedro.",
+            "I'm from Sao Paulo, Brazil.",
+            "Yes, I'm a student.",
+            "Ok. bye"
+        ];
+
+        let selectedQuestion = null;
+        let connections = []; // {questionIndex, answerIndex, lineEl}
+
+        function renderMatchLines() {
+            const leftCol = document.getElementById('matchLeft');
+            const rightCol = document.getElementById('matchRight');
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+            connections = [];
+            document.getElementById('matchSvg').innerHTML = '';
+            document.getElementById('matchFeedback').textContent = '';
+
+            matchData.forEach((item, idx) => {
+                const node = document.createElement('div');
+                node.className = 'match-node';
+                node.dataset.type = 'question';
+                node.dataset.index = idx;
+                node.textContent = item.question;
+                node.addEventListener('click', () => onMatchNodeClick(node));
+                leftCol.appendChild(node);
+            });
+
+            const shuffledAnswers = [...allAnswers].sort(() => Math.random() - 0.5);
+            shuffledAnswers.forEach((ans, idx) => {
+                const node = document.createElement('div');
+                node.className = 'match-node';
+                node.dataset.type = 'answer';
+                node.dataset.answer = ans;
+                node.textContent = ans;
+                node.addEventListener('click', () => onMatchNodeClick(node));
+                rightCol.appendChild(node);
+            });
+        }
+
+        function onMatchNodeClick(node) {
+            const type = node.dataset.type;
+            if (node.classList.contains('disabled')) return;
+
+            if (type === 'question') {
+                // Deselect others
+                document.querySelectorAll('.match-node[data-type="question"]').forEach(n => n.classList.remove('selected'));
+                selectedQuestion = node;
+                node.classList.add('selected');
+            } else if (type === 'answer' && selectedQuestion) {
+                const qIdx = parseInt(selectedQuestion.dataset.index);
+                const ans = node.dataset.answer;
+                drawConnection(selectedQuestion, node, qIdx, ans);
+                selectedQuestion.classList.remove('selected');
+                selectedQuestion = null;
+            }
+        }
+
+        function drawConnection(qNode, aNode, qIdx, ans) {
+            const svg = document.getElementById('matchSvg');
+            const container = document.getElementById('matchLineContainer');
+            const cRect = container.getBoundingClientRect();
+            const qRect = qNode.getBoundingClientRect();
+            const aRect = aNode.getBoundingClientRect();
+
+            const x1 = qRect.right - cRect.left;
+            const y1 = qRect.top + qRect.height / 2 - cRect.top;
+            const x2 = aRect.left - cRect.left;
+            const y2 = aRect.top + aRect.height / 2 - cRect.top;
+
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', x1);
+            line.setAttribute('y1', y1);
+            line.setAttribute('x2', x2);
+            line.setAttribute('y2', y2);
+            line.setAttribute('class', 'match-line');
+            line.dataset.question = qIdx;
+            line.dataset.answer = ans;
+            svg.appendChild(line);
+
+            connections.push({ questionIndex: qIdx, answer: ans, lineEl: line });
+        }
+
+        function checkMatchLines() {
+            let correct = 0;
+            connections.forEach(conn => {
+                const isCorrect = matchData[conn.questionIndex].correct === conn.answer;
+                if (isCorrect) {
+                    conn.lineEl.classList.add('correct-line');
+                    correct++;
+                } else {
+                    conn.lineEl.classList.add('wrong-line');
+                }
+            });
+            document.getElementById('matchFeedback').textContent = 'Correctas: ' + correct + ' de ' + matchData.length;
+        }
+
+        function resetMatchLines() {
+            selectedQuestion = null;
+            connections = [];
+            document.getElementById('matchSvg').innerHTML = '';
+            document.getElementById('matchFeedback').textContent = '';
+            renderMatchLines();
+        }
+
+        // Redraw lines on resize
+        window.addEventListener('resize', () => {
+            // Simple approach: clear and require user to reconnect, or recalculate
+            // For simplicity, we keep existing connections but they may drift
+        });
+
+        renderMatchLines();
+
+        // ==========================================================
+        //  EXPLOSIÓN DE PARTÍCULAS
+        // ==========================================================
+        document.querySelectorAll('.btn-bubble-pink, .btn-bubble-white').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (!this.closest('#matchSection')) {
+                    triggerExplosion(e, this);
+                }
+            });
+        });
+
+        function triggerExplosion(event, element) {
+            const rect = element.getBoundingClientRect();
+            const colors = ['#ff6293', '#ff823a', '#d01b5a', '#ffccd8', '#f9a8d4'];
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = (rect.left + rect.width / 2 + window.scrollX) + 'px';
+                particle.style.top = (rect.top + rect.height / 2 + window.scrollY) + 'px';
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 100;
+                particle.style.setProperty('--tx', (Math.cos(angle) * distance) + 'px');
+                particle.style.setProperty('--ty', (Math.sin(angle) * distance) + 'px');
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 700);
+            }
+        }
+    </script>
+</body>
+</html>
